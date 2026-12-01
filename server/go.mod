@@ -41,5 +41,5 @@ require (
 	golang.org/x/text v0.44.0 // indirect
 	modernc.org/libc v1.82.6 // indirect
 	modernc.org/mathutil v1.7.1 // indirect
-	modernc.org/memory v1.13.0 // indirect
+	modernc.org/memory v1.13.1 // indirect
 )
