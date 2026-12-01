@@ -72,7 +72,7 @@ GEM
     unicode-display_width (3.3.0)
       unicode-emoji (~> 4.3)
     unicode-emoji (4.3.0)
-    webmock (3.36.0)
+    webmock (3.42.0)
       addressable (>= 2.8.0)
       crack (>= 0.3.2)
       hashdiff (>= 0.4.0, < 2.0.0)
@@ -86,7 +86,7 @@ DEPENDENCIES
   rspec (~> 3.12)
   rubocop (~> 1.92)
   simplecov (~> 0.22)
-  webmock (~> 3.36)
+  webmock (~> 3.42)
 
 BUNDLED WITH
    2.6.9
