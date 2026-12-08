@@ -1,8 +1,12 @@
 # Snyk (https://snyk.io) policy file.
 version: v1.25.0
 
-# Snyk Code only: the integration tests build URLs to the server they start on
-# localhost, which the SSRF rule (go/Ssrf/test) reports. They are not shipped.
+# Snyk Code only: test-only code is not shipped.
+# - server/test: the integration tests build URLs to the server they start on
+#   localhost, which the SSRF rule (go/Ssrf/test) reports.
+# - server/internal/testutil: generates throwaway ECDSA certificates for TLS
+#   tests, which the go/NonPqcEncryption rule reports.
 exclude:
   global:
     - server/test/**
+    - server/internal/testutil/**
