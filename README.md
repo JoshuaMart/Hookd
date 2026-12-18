@@ -62,6 +62,21 @@ sudo hookd --config /etc/hookd/config.yaml
 
 </details>
 
+### Docker
+
+Multi-arch images (`linux/amd64`, `linux/arm64`) are published to
+`ghcr.io/joshuamart/hookd`: `latest` and `X.Y.Z` for releases, `edge` for `main`.
+
+```bash
+docker run -d --name hookd --network host --restart unless-stopped \
+  -v hookd-data:/var/lib/hookd \
+  -e HOOKD_SERVER_DOMAIN=hookd.domain.tld \
+  -e HOOKD_SERVER_API_AUTH_TOKEN=change-me \
+  ghcr.io/joshuamart/hookd:latest
+```
+
+See [server/README.md](server/README.md#docker) for the details.
+
 ### Usage
 
 ```bash

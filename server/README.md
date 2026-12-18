@@ -332,6 +332,41 @@ sudo systemctl start hookd
 sudo systemctl status hookd
 ```
 
+### Docker
+
+Images are published to `ghcr.io/joshuamart/hookd` for `linux/amd64` and
+`linux/arm64`:
+
+| Tag | Built from |
+|---|---|
+| `latest`, `X.Y.Z`, `X.Y`, `X` | a `server/vX.Y.Z` release tag |
+| `edge` | the `main` branch |
+| `sha-<commit>` | any push to `main` or a release tag |
+
+```bash
+docker run -d --name hookd --network host --restart unless-stopped \
+  -v hookd-data:/var/lib/hookd \
+  -e HOOKD_SERVER_DOMAIN=hookd.domain.tld \
+  -e HOOKD_SERVER_API_AUTH_TOKEN=change-me \
+  ghcr.io/joshuamart/hookd:latest
+```
+
+- The image ships `config.example.yaml` as `/etc/hookd/config.yaml`; every key
+  can be overridden with a `HOOKD_*` variable, or mount your own file:
+  `-v ./config.yaml:/etc/hookd/config.yaml:ro`.
+- `/var/lib/hookd` holds the Let's Encrypt certificates and the long-lived
+  SQLite database: keep it on a volume so they survive container upgrades.
+- The server runs as a non-root user (`nonroot`, UID 65532) with only
+  `CAP_NET_BIND_SERVICE`, enough for ports 53, 80, 443 and 25.
+- `--network host` is recommended: DNS sees the real source address (needed by
+  the response rate limiter) and public IP auto-detection works. With port
+  mapping instead (`-p 53:53/udp -p 53:53/tcp -p 80:80 -p 443:443`), set
+  `HOOKD_SERVER_PUBLIC_IPS`, since auto-detection would return the container's
+  address.
+- The image has no shell; check health from outside with `GET /healthz`.
+
+To build it yourself: `docker build -t hookd --build-arg VERSION=dev server/`.
+
 ## Usage
 
 ### API Endpoints
