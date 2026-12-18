@@ -1,0 +1,9 @@
+# Keep the build context to what the image needs.
+*
+!go.mod
+!go.sum
+!cmd/
+!internal/
+!config.example.yaml
+**/*_test.go
+**/testdata/
