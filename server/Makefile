@@ -2,7 +2,7 @@
 
 # Binary name
 BINARY=hookd
-VERSION=1.8.1
+VERSION=3.3.0
 
 # Build variables
 BUILD_DIR=bin
