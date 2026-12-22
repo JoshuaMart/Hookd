@@ -3,7 +3,7 @@
 # Build on the runner's native platform and cross-compile for the target one:
 # the binary is pure Go (CGO_ENABLED=0, SQLite through modernc.org/sqlite), so
 # no emulation is needed for multi-arch images.
-FROM --platform=$BUILDPLATFORM golang:1.26-alpine AS build
+FROM --platform=$BUILDPLATFORM golang:1.27-alpine AS build
 
 RUN apk add --no-cache libcap
 
